@@ -1,0 +1,6 @@
+{
+  "name": "TaskPulse",
+  "description": "Task tracker, AI meeting assistant, and smart notification workspace for organizing daily tasks, transcribing meetings, and tracking action items.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

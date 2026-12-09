@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile metadata for TaskPulse workspace owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Personal task item tracked in TaskPulse.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deadlineGroup": {
+          "type": "string",
+          "enum": ["today", "week"]
+        },
+        "reminder": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Tinggi", "Sedang", "Rendah"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "completedAtLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "deadline", "deadlineGroup", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "MeetingNote": {
+      "title": "MeetingNote",
+      "description": "AI-summarized meeting note with transcript and action items.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "timestampLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fileMeta": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "actionItems": {
+          "type": "array",
+          "description": "Bounded list (max 20) of extracted follow-up action items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "timestampLabel", "summary", "actionItems", "createdAt", "updatedAt"]
+    },
+    "ScheduledMeeting": {
+      "title": "ScheduledMeeting",
+      "description": "Upcoming scheduled meeting entry in TaskPulse.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reminderLead": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "timeLabel", "dateLabel", "location", "reminderLead", "createdAt", "updatedAt"]
+    },
+    "NotificationSettings": {
+      "title": "NotificationSettings",
+      "description": "User notification and reminder preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "browserNotif": {
+          "type": "boolean"
+        },
+        "dailyEmailDigest": {
+          "type": "boolean"
+        },
+        "dailyEmailTime": {
+          "type": "string",
+          "enum": ["07:00", "08:00", "09:00"]
+        },
+        "softSound": {
+          "type": "boolean"
+        },
+        "taskReminderLead": {
+          "type": "string",
+          "enum": ["30 menit sebelumnya", "1 jam sebelumnya", "1 hari sebelumnya"]
+        },
+        "highPriorityRepeat": {
+          "type": "boolean"
+        },
+        "meetingReminderLead": {
+          "type": "string",
+          "enum": ["10 menit", "15 menit", "30 menit"]
+        },
+        "aiSummaryNotif": {
+          "type": "boolean"
+        },
+        "quietHoursEnabled": {
+          "type": "boolean"
+        },
+        "quietStart": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "quietEnd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "browserNotif",
+        "dailyEmailDigest",
+        "dailyEmailTime",
+        "softSound",
+        "taskReminderLead",
+        "highPriorityRepeat",
+        "meetingReminderLead",
+        "aiSummaryNotif",
+        "quietHoursEnabled",
+        "quietStart",
+        "quietEnd",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document for an authenticated TaskPulse user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Tasks belonging to a specific user."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/MeetingNote" },
+      "description": "Meeting notes and AI summaries belonging to a specific user."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduledMeeting" },
+      "description": "Upcoming scheduled meetings belonging to a specific user."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/NotificationSettings" },
+      "description": "Notification and reminder preferences for a specific user."
+    }
+  }
+}

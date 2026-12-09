@@ -1,0 +1,300 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn() && isEmailVerified() && request.auth.uid == userId;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: TaskItem
+    function isValidTaskItem(data, userId, taskId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'deadline', 'deadlineGroup', 'reminder', 'priority', 'completed', 'completedAtLabel', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'deadline', 'deadlineGroup', 'reminder', 'priority', 'completed', 'completedAtLabel', 'createdAt', 'updatedAt'])
+        && data.id is string
+        && data.id == taskId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 300
+        && data.deadline is string
+        && data.deadline.size() >= 1
+        && data.deadline.size() <= 100
+        && data.deadlineGroup in ['today', 'week']
+        && data.reminder is string
+        && data.reminder.size() <= 60
+        && data.priority in ['Tinggi', 'Sedang', 'Rendah']
+        && data.completed is bool
+        && data.completedAtLabel is string
+        && data.completedAtLabel.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: MeetingNote
+    function isValidMeetingNote(data, userId, meetingId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'timestampLabel', 'fileMeta', 'summary', 'transcript', 'actionItems', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'timestampLabel', 'fileMeta', 'summary', 'transcript', 'actionItems', 'createdAt', 'updatedAt'])
+        && data.id is string
+        && data.id == meetingId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && data.timestampLabel is string
+        && data.timestampLabel.size() >= 1
+        && data.timestampLabel.size() <= 120
+        && data.fileMeta is string
+        && data.fileMeta.size() <= 60
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 2000
+        && data.transcript is string
+        && data.transcript.size() <= 30000
+        && data.actionItems is list
+        && data.actionItems.size() <= 20
+        && (data.actionItems.size() == 0 || (
+          data.actionItems[0] is map
+          && data.actionItems[0].keys().hasAll(['id', 'title', 'priority', 'converted'])
+          && data.actionItems[0].keys().hasOnly(['id', 'title', 'priority', 'converted'])
+          && data.actionItems[0].id is string
+          && data.actionItems[0].id.size() <= 128
+          && data.actionItems[0].title is string
+          && data.actionItems[0].title.size() <= 240
+          && data.actionItems[0].priority in ['Tinggi', 'Sedang', 'Rendah']
+          && data.actionItems[0].converted is bool
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: ScheduledMeeting
+    function isValidScheduledMeeting(data, userId, scheduleId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'dateLabel', 'timeLabel', 'location', 'reminderLead', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'dateLabel', 'timeLabel', 'location', 'reminderLead', 'createdAt', 'updatedAt'])
+        && data.id is string
+        && data.id == scheduleId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 200
+        && data.dateLabel is string
+        && data.dateLabel.size() >= 1
+        && data.dateLabel.size() <= 60
+        && data.timeLabel is string
+        && data.timeLabel.size() >= 1
+        && data.timeLabel.size() <= 60
+        && data.location is string
+        && data.location.size() >= 1
+        && data.location.size() <= 120
+        && data.reminderLead is string
+        && data.reminderLead.size() >= 1
+        && data.reminderLead.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: NotificationSettings
+    function isValidNotificationSettings(data, userId) {
+      return data.keys().hasAll([
+        'ownerId', 'browserNotif', 'dailyEmailDigest', 'dailyEmailTime', 'softSound',
+        'taskReminderLead', 'highPriorityRepeat', 'meetingReminderLead', 'aiSummaryNotif',
+        'quietHoursEnabled', 'quietStart', 'quietEnd', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+        'ownerId', 'browserNotif', 'dailyEmailDigest', 'dailyEmailTime', 'softSound',
+        'taskReminderLead', 'highPriorityRepeat', 'meetingReminderLead', 'aiSummaryNotif',
+        'quietHoursEnabled', 'quietStart', 'quietEnd', 'updatedAt'
+      ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.browserNotif is bool
+        && data.dailyEmailDigest is bool
+        && data.dailyEmailTime in ['07:00', '08:00', '09:00']
+        && data.softSound is bool
+        && data.taskReminderLead in ['30 menit sebelumnya', '1 jam sebelumnya', '1 hari sebelumnya']
+        && data.highPriorityRepeat is bool
+        && data.meetingReminderLead in ['10 menit', '15 menit', '30 menit']
+        && data.aiSummaryNotif is bool
+        && data.quietHoursEnabled is bool
+        && data.quietStart is string
+        && data.quietStart.size() >= 1
+        && data.quietStart.size() <= 30
+        && data.quietEnd is string
+        && data.quietEnd.size() >= 1
+        && data.quietEnd.size() <= 30
+        && data.updatedAt is timestamp;
+    }
+
+    // Users Private Profile Collection
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+      allow delete: if false;
+
+      // Tasks Subcollection
+      match /tasks/{taskId} {
+        allow get: if isValidId(userId) && isValidId(taskId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(taskId)
+          && isVerifiedOwner(userId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId))
+          && isValidTaskItem(incoming(), userId, taskId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(taskId)
+          && isVerifiedOwner(userId)
+          && isValidTaskItem(incoming(), userId, taskId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'completedAtLabel', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['title', 'deadline', 'deadlineGroup', 'reminder', 'priority', 'updatedAt'])
+          );
+        allow delete: if isValidId(userId) && isValidId(taskId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Meetings Subcollection
+      match /meetings/{meetingId} {
+        allow get: if isValidId(userId) && isValidId(meetingId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(meetingId)
+          && isVerifiedOwner(userId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId))
+          && isValidMeetingNote(incoming(), userId, meetingId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(meetingId)
+          && isVerifiedOwner(userId)
+          && isValidMeetingNote(incoming(), userId, meetingId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['actionItems', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(meetingId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Schedules Subcollection
+      match /schedules/{scheduleId} {
+        allow get: if isValidId(userId) && isValidId(scheduleId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(scheduleId)
+          && isVerifiedOwner(userId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId))
+          && isValidScheduledMeeting(incoming(), userId, scheduleId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(scheduleId)
+          && isVerifiedOwner(userId)
+          && isValidScheduledMeeting(incoming(), userId, scheduleId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'dateLabel', 'timeLabel', 'location', 'reminderLead', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(scheduleId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Settings Subcollection
+      match /settings/{settingId} {
+        allow get: if isValidId(userId) && settingId == 'notifications' && isVerifiedOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && settingId == 'notifications'
+          && isVerifiedOwner(userId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId))
+          && isValidNotificationSettings(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && settingId == 'notifications'
+          && isVerifiedOwner(userId)
+          && isValidNotificationSettings(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'browserNotif', 'dailyEmailDigest', 'dailyEmailTime', 'softSound',
+            'taskReminderLead', 'highPriorityRepeat', 'meetingReminderLead', 'aiSummaryNotif',
+            'quietHoursEnabled', 'quietStart', 'quietEnd', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+    }
+  }
+}

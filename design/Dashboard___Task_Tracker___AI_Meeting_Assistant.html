@@ -1,0 +1,1078 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TaskPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="58411ffba4b3659a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#535C8C',
+        'light-on-primary': '#FAF8FF',
+        'light-primary-container': '#BDC6FD',
+        'light-on-primary-container': '#353F6D',
+        'light-secondary': '#5B5E72',
+        'light-on-secondary': '#FAF8FF',
+        'light-secondary-container': '#DFE1F9',
+        'light-on-secondary-container': '#4D5165',
+        'light-tertiary': '#6F557D',
+        'light-on-tertiary': '#FFF6FD',
+        'light-tertiary-container': '#E7C6F5',
+        'light-on-tertiary-container': '#563E64',
+        'light-error': '#A8364B',
+        'light-on-error': '#FFF7F7',
+        'light-error-container': '#FFDADC',
+        'light-on-error-container': '#6E0523',
+        'light-warning': '#A14002',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCC',
+        'light-on-warning-container': '#351000',
+        'light-success': '#006B5C',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#B6FFED',
+        'light-on-success-container': '#00201B',
+        'light-background': '#FBF8FE',
+        'light-on-background': '#31323B',
+        'light-surface': '#FBF8FE',
+        'light-surface-dim': '#DAD9E4',
+        'light-surface-bright': '#FBF8FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FB',
+        'light-surface-container': '#EEEDF6',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#31323B',
+        'light-surface-variant': '#E2E1ED',
+        'light-on-surface-variant': '#5E5E68',
+        'light-outline': '#7A7A84',
+        'light-outline-variant': '#CAC9D6',
+        'dark-primary': '#BDC4EE',
+        'dark-on-primary': '#373E61',
+        'dark-primary-container': '#495074',
+        'dark-on-primary-container': '#DEE1FF',
+        'dark-secondary': '#C3C5DD',
+        'dark-on-secondary': '#3C3F52',
+        'dark-secondary-container': '#373A4D',
+        'dark-on-secondary-container': '#BBBED5',
+        'dark-tertiary': '#F3D5FF',
+        'dark-on-tertiary': '#60466D',
+        'dark-tertiary-container': '#563D63',
+        'dark-on-tertiary-container': '#F5D9FF',
+        'dark-error': '#F97386',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#871C34',
+        'dark-on-error-container': '#FFDADC',
+        'dark-warning': '#FFB694',
+        'dark-on-warning': '#571F00',
+        'dark-warning-container': '#7B2F00',
+        'dark-on-warning-container': '#FFDBCC',
+        'dark-success': '#58DBC2',
+        'dark-on-success': '#00382F',
+        'dark-success-container': '#005045',
+        'dark-on-success-container': '#B6FFED',
+        'dark-background': '#0D0E12',
+        'dark-on-background': '#E5E4F0',
+        'dark-surface': '#0D0E12',
+        'dark-surface-dim': '#0D0E12',
+        'dark-surface-bright': '#2A2C34',
+        'dark-surface-container-lowest': '#121318',
+        'dark-surface-container-low': '#14151B',
+        'dark-surface-container': '#181920',
+        'dark-surface-container-high': '#1E1F26',
+        'dark-surface-container-highest': '#24252E',
+        'dark-on-surface': '#E5E4F0',
+        'dark-surface-variant': '#24252E',
+        'dark-on-surface-variant': '#AAAAB5',
+        'dark-outline': '#74757F',
+        'dark-outline-variant': '#353640',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <!-- Brand & Sapaan Singkat -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checklist_rtl</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">Selamat pagi, Raka</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Selasa, 8 Desember 2026 • Ruang Kerja Pribadi</p>
+          </div>
+        </div>
+
+        <!-- Aksi Header: Theme Toggle, Reminder Bell, Upload Meeting, + Tambah Tugas -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ganti tema tampilan terang atau gelap" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- Notification Bell (Reminder) -->
+          <div class="relative">
+            <button id="reminder-bell-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Lihat pengingat jadwal dan deadline" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+            </button>
+
+            <!-- Reminder Popover -->
+            <div id="reminder-popover" class="hidden absolute right-0 mt-gutter-sm w-80 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md z-40" role="region" aria-label="Daftar Pengingat Aktif">
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pengingat Hari Ini</span>
+                <span id="reminder-count-badge" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums" data-design-text-token="label-md">2 aktif</span>
+              </div>
+              <ul id="reminder-list" class="flex flex-col gap-gutter-sm mb-gutter-sm">
+                <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[18px] text-light-warning dark:text-dark-warning shrink-0 mt-0.5" aria-hidden="true">alarm</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Finalisasi laporan anggaran Q4</span>
+                    <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Pengingat pukul 15:00 WIB</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0 mt-0.5" aria-hidden="true">event</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Meeting Evaluasi Kampanye Q4</span>
+                    <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Mulai pukul 14:00 WIB (30 mnt lagi)</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <button id="enable-browser-notif-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications_active</span>
+                  <span data-design-text-token="label-md">Aktifkan Notifikasi</span>
+                </button>
+                <button id="test-reminder-toast-btn" type="button" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-md">Uji Pengingat</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rekam Meeting (Live Audio ke Teks) Button -->
+          <button id="open-record-modal-btn" data-component-id="button-with-icon-secondary" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-error dark:text-dark-error" aria-hidden="true">mic</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Rekam Meeting</span>
+          </button>
+
+          <!-- Upload Meeting Button -->
+          <button id="open-upload-modal-btn" data-component-id="button-with-icon-secondary" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Meeting</span>
+          </button>
+
+          <!-- + Tambah Tugas Button -->
+          <button id="open-task-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Tugas</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Ringkasan Hari Ini (3 Top Cards) -->
+      <section aria-label="Ringkasan Hari Ini">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Card 1: Tugas Hari Ini -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Tugas Hari Ini</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">task_alt</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p id="stat-today-count" class="font-headline text-display-lg-mobile md:text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">4</p>
+              <p id="stat-today-sub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">tugas perlu diselesaikan</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Mendekati Deadline -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Mendekati Deadline</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-warning dark:text-dark-warning" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p class="font-headline text-display-lg-mobile md:text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">2</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">jatuh tempo dalam 24 jam</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Jadwal Meeting Berikutnya -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Jadwal Meeting Berikutnya</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">videocam</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">14:00 WIB</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Evaluasi Kampanye Q4 • Ruang Meet</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- AI Quick Input Bar -->
+      <section aria-label="AI Quick Task Generator">
+        <form id="ai-quick-form" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <label for="ai-quick-input" class="sr-only">AI Quick Task Generator</label>
+          <div class="relative flex-1 flex items-center">
+            <span class="absolute left-gutter-md text-light-primary dark:text-dark-primary pointer-events-none flex items-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+            </span>
+            <input id="ai-quick-input" type="text" placeholder="Ketik catatan atau instruksi cepat, biar AI yang buatkan tugasnya..." class="w-full pl-11 pr-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary font-body text-body-md">
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Buat Tugas AI</span>
+          </button>
+        </form>
+        <p id="ai-feedback-banner" class="hidden mt-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-body-sm" data-design-text-token="body-sm"></p>
+      </section>
+
+      <!-- Area Konten Utama: 2 Kolom pada Desktop, 1 Kolom pada HP -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Kolom Kiri: Task Tracker (7 kolom) -->
+        <section aria-label="Daftar Tugas" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Daftar Tugas</h2>
+
+            <!-- Filter Tenggat Waktu -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter tenggat waktu tugas">
+              <button data-filter="all" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="task-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Semua</span>
+              </button>
+              <button data-filter="today" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="task-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Hari Ini</span>
+              </button>
+              <button data-filter="week" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="task-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Minggu Ini</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Task List Container -->
+          <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant" id="task-list">
+
+            <!-- Task Item 1: Prioritas Tinggi -->
+            <div class="task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-deadline-group="today">
+              <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+                <input type="checkbox" class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="task-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Finalisasi laporan anggaran Q4 untuk direksi</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                      Hari ini, 17:00 WIB
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">alarm</span>
+                      15:00 WIB
+                    </span>
+                  </div>
+                </div>
+              </label>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-md shrink-0" data-design-text-token="label-md">Tinggi</span>
+            </div>
+
+            <!-- Task Item 2: Prioritas Sedang -->
+            <div class="task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-deadline-group="today">
+              <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+                <input type="checkbox" class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="task-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Siapkan materi presentasi evaluasi kampanye</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                      Hari ini, 13:30 WIB
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">alarm</span>
+                      12:30 WIB
+                    </span>
+                  </div>
+                </div>
+              </label>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-md shrink-0" data-design-text-token="label-md">Sedang</span>
+            </div>
+
+            <!-- Task Item 3: Prioritas Sedang -->
+            <div class="task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-deadline-group="week">
+              <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+                <input type="checkbox" class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="task-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Konfirmasi jadwal onboarding vendor baru</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                      Besok, 11:00 WIB
+                    </span>
+                  </div>
+                </div>
+              </label>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-md shrink-0" data-design-text-token="label-md">Sedang</span>
+            </div>
+
+            <!-- Task Item 4: Prioritas Rendah -->
+            <div class="task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-deadline-group="week">
+              <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+                <input type="checkbox" class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="task-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Rapikan folder dokumen arsip proyek November</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                      Jumat, 12 Des
+                    </span>
+                  </div>
+                </div>
+              </label>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md shrink-0" data-design-text-token="label-md">Rendah</span>
+            </div>
+
+            <!-- Task Item 5: Selesai -->
+            <div class="task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change" data-deadline-group="today">
+              <label data-component-id="checkbox-checked" data-component-type="checkbox" data-component-variant="checked" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+                <input type="checkbox" checked class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="task-title font-title text-title-md line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="title-md">Kirim notulensi rapat mingguan ke tim operasional</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      Selesai pukul 09:15 WIB
+                    </span>
+                  </div>
+                </div>
+              </label>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md shrink-0" data-design-text-token="label-md">Selesai</span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Kolom Kanan: Meeting Notes & AI Summary (5 kolom) -->
+        <section aria-label="Catatan Meeting dan Ringkasan AI" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Meeting Notes &amp; AI Summary</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Riwayat terbaru</span>
+          </div>
+
+          <div id="meeting-cards-container" class="flex flex-col gap-gutter-md">
+
+          <!-- Meeting Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Sinkronisasi Produk Q4</h3>
+                <p class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hari ini, 10:00 WIB • Rekaman 42 mnt</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">AI Summary</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Kesimpulan Utama</p>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Peluncuran fitur pengingat otomatis disepakati pada Jumat ini. Tim pemasaran akan menyiapkan panduan singkat untuk pengguna baru.
+              </p>
+            </div>
+
+            <!-- Action Items List -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tindak Lanjut Terdeteksi</span>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface flex-1" data-design-text-token="body-sm">Bagikan tautan uji coba ke tim CS sebelum Kamis</span>
+                <button type="button" data-task-title="Bagikan tautan uji coba ke tim CS sebelum Kamis" data-task-priority="Tinggi" class="convert-action-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_task</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Jadikan Tugas</span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface flex-1" data-design-text-token="body-sm">Perbarui FAQ panduan pengguna di halaman bantuan</span>
+                <button type="button" data-task-title="Perbarui FAQ panduan pengguna di halaman bantuan" data-task-priority="Sedang" class="convert-action-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_task</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Jadikan Tugas</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Progressive Disclosure: Full Transcript Toggle -->
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <button type="button" class="toggle-transcript-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" aria-expanded="false">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+                <span data-design-text-token="label-md">Lihat Transkrip Penuh</span>
+              </button>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">MP3 • 18 MB</span>
+            </footer>
+
+            <div class="transcript-panel hidden p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              <p><strong class="text-light-on-surface dark:text-dark-on-surface">00:12 Raka:</strong> Kita pastikan pengingat otomatis aktif sebelum rilis Jumat. Tolong tim CS diberi akses uji coba besok siang.</p>
+              <p class="mt-gutter-xs"><strong class="text-light-on-surface dark:text-dark-on-surface">04:45 Sari:</strong> Siap, saya juga akan perbarui FAQ agar pengguna non-IT langsung paham cara unggah rekaman meeting.</p>
+            </div>
+          </article>
+
+          <!-- Meeting Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Review Desain Mingguan</h3>
+                <p class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Kemarin, 15:30 WIB • Catatan Teks</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">AI Summary</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Kesimpulan Utama</p>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Tata letak dashboard disederhanakan menjadi 2 kolom agar mudah dipindai, dengan tombol ganti tema di pojok kanan atas.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tindak Lanjut Terdeteksi</span>
+              <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface flex-1" data-design-text-token="body-sm">Kirim tautan prototipe ke stakeholder untuk ulasan akhir</span>
+                <button type="button" data-task-title="Kirim tautan prototipe ke stakeholder untuk ulasan akhir" data-task-priority="Rendah" class="convert-action-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_task</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Jadikan Tugas</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal: + Tambah Tugas Manual -->
+  <div id="task-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/60" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="task-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Tambah Tugas Baru</h2>
+        <button type="button" id="close-task-modal-btn" aria-label="Tutup form tambah tugas" class="w-8 h-8 rounded-md flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="manual-task-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Judul Tugas</span>
+          <input id="manual-task-title" type="text" required placeholder="Contoh: Review kontrak kerja sama" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Tenggat Waktu</span>
+            <input id="manual-task-deadline" type="text" value="Hari ini, 16:00 WIB" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Tingkat Prioritas</span>
+            <select id="manual-task-priority" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sedang" selected>Sedang</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Jadwal Pengingat</span>
+          <input id="manual-task-reminder" type="text" value="15:00 WIB" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" id="cancel-task-modal-btn" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Batal</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Simpan Tugas</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Rekaman Meeting -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/60" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="upload-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Upload Rekaman Meeting</h2>
+        <button type="button" id="close-upload-modal-btn" aria-label="Tutup form upload meeting" class="w-8 h-8 rounded-md flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="upload-meeting-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Judul Meeting</span>
+          <input type="text" required placeholder="Contoh: Koordinasi Tim Pemasaran" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+
+        <label class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high cursor-pointer text-center">
+          <span class="material-symbols-outlined text-[28px] text-light-primary dark:text-dark-primary" aria-hidden="true">audio_file</span>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Pilih file rekaman audio</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Mendukung MP3, WAV, atau M4A (maks. 100 MB)</span>
+          <input type="file" accept=".mp3,.wav,.m4a,audio/*" class="sr-only">
+        </label>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" id="cancel-upload-modal-btn" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Batal</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Proses Transkrip AI</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Rekam Meeting Langsung (Audio ke Teks + Ringkas AI) -->
+  <div id="record-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/60" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-error dark:text-dark-error" aria-hidden="true">mic</span>
+          <h2 id="record-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Rekam Meeting (Audio ke Teks)</h2>
+        </div>
+        <button type="button" id="close-record-modal-btn" aria-label="Tutup panel rekam meeting" class="w-8 h-8 rounded-md flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Judul Meeting</span>
+          <input id="record-meeting-title" type="text" value="Diskusi Proyek Mingguan" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+
+        <!-- Status Rekaman & Timer -->
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="record-status-dot" class="w-3 h-3 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+            <span id="record-status-text" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Siap merekam suara ke teks</span>
+          </div>
+          <span id="record-timer" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">00:00</span>
+        </div>
+
+        <!-- Transkrip Langsung (Audio ke Teks) -->
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Transkrip Langsung</span>
+            <button type="button" id="simulate-speech-btn" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">Simulasi Suara</button>
+          </div>
+          <textarea id="live-transcript-box" rows="5" placeholder="Hasil suara Anda akan langsung tertulis di sini secara otomatis saat meeting berlangsung..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md"></textarea>
+        </label>
+
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="toggle-record-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg">
+            <span id="toggle-record-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+            <span id="toggle-record-label" data-design-text-token="label-lg">Mulai Rekam</span>
+          </button>
+
+          <button type="button" id="summarize-record-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Rangkum AI &amp; Simpan</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast: Pengingat Notifikasi Aktif -->
+  <div id="reminder-toast" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 w-80 sm:w-96 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-primary dark:border-dark-primary p-gutter-md flex items-start gap-gutter-sm" role="alert" aria-live="polite">
+    <span class="material-symbols-outlined text-[22px] text-light-warning dark:text-dark-warning shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+    <div class="flex-1 flex flex-col gap-gutter-xs">
+      <span id="reminder-toast-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pengingat Jadwal</span>
+      <span id="reminder-toast-body" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Meeting Evaluasi Kampanye Q4 dimulai dalam 15 menit (14:00 WIB).</span>
+    </div>
+    <button type="button" id="close-reminder-toast-btn" aria-label="Tutup notifikasi pengingat" class="w-7 h-7 rounded-md flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+        } else {
+          root.classList.remove('dark');
+          themeIcon.textContent = 'dark_mode';
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('taskpulse_theme');
+        if (savedTheme === 'dark') applyTheme(true);
+      } catch (e) {}
+
+      themeToggleBtn.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+        try {
+          localStorage.setItem('taskpulse_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Reminder Bell Popover & Notification Toast
+      const bellBtn = document.getElementById('reminder-bell-btn');
+      const reminderPopover = document.getElementById('reminder-popover');
+      const reminderList = document.getElementById('reminder-list');
+      const reminderCountBadge = document.getElementById('reminder-count-badge');
+      const reminderToast = document.getElementById('reminder-toast');
+      const reminderToastTitle = document.getElementById('reminder-toast-title');
+      const reminderToastBody = document.getElementById('reminder-toast-body');
+
+      function showReminderToast(title, body) {
+        reminderToastTitle.textContent = title;
+        reminderToastBody.textContent = body;
+        reminderToast.classList.remove('hidden');
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body: body });
+          } catch (e) {}
+        }
+      }
+
+      function addReminderItem(title, timeText) {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high';
+        li.innerHTML = `
+          <span class="material-symbols-outlined text-[18px] text-light-warning dark:text-dark-warning shrink-0 mt-0.5" aria-hidden="true">alarm</span>
+          <div class="flex flex-col">
+            <span class="rem-title font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md"></span>
+            <span class="rem-time font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm"></span>
+          </div>
+        `;
+        li.querySelector('.rem-title').textContent = title;
+        li.querySelector('.rem-time').textContent = 'Pengingat pukul ' + timeText;
+        reminderList.prepend(li);
+        reminderCountBadge.textContent = reminderList.children.length + ' aktif';
+      }
+
+      bellBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isHidden = reminderPopover.classList.toggle('hidden');
+        bellBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.addEventListener('click', function (e) {
+        if (!reminderPopover.contains(e.target) && e.target !== bellBtn) {
+          reminderPopover.classList.add('hidden');
+          bellBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.getElementById('enable-browser-notif-btn').addEventListener('click', function () {
+        if (typeof Notification !== 'undefined' && Notification.requestPermission) {
+          Notification.requestPermission().then(function (perm) {
+            showReminderToast(
+              perm === 'granted' ? 'Notifikasi Aktif' : 'Notifikasi Dalam Aplikasi Aktif',
+              perm === 'granted'
+                ? 'Pengingat deadline tugas dan jadwal meeting akan muncul otomatis.'
+                : 'Pengingat akan ditampilkan langsung di pojok layar Anda.'
+            );
+          });
+        } else {
+          showReminderToast('Notifikasi Dalam Aplikasi Aktif', 'Pengingat akan ditampilkan langsung di pojok layar Anda.');
+        }
+      });
+
+      document.getElementById('test-reminder-toast-btn').addEventListener('click', function () {
+        reminderPopover.classList.add('hidden');
+        showReminderToast('Pengingat Tugas & Meeting', 'Finalisasi laporan anggaran Q4 jatuh tempo pukul 17:00 WIB.');
+      });
+
+      document.getElementById('close-reminder-toast-btn').addEventListener('click', function () {
+        reminderToast.classList.add('hidden');
+      });
+
+      // Task List Helpers
+      const taskList = document.getElementById('task-list');
+      const statTodayCount = document.getElementById('stat-today-count');
+
+      function updateActiveCount() {
+        const unchecked = taskList.querySelectorAll('.task-checkbox:not(:checked)').length;
+        statTodayCount.textContent = String(unchecked);
+      }
+
+      function priorityBadgeClasses(priority) {
+        if (priority === 'Tinggi') {
+          return 'bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+        }
+        if (priority === 'Rendah') {
+          return 'bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+        }
+        return 'bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+      }
+
+      function addTaskRow(title, priority, deadline, reminder) {
+        const row = document.createElement('div');
+        row.className = 'task-row p-gutter-md flex items-start justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+        row.setAttribute('data-deadline-group', 'today');
+
+        const reminderHtml = reminder
+          ? `<span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="body-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">alarm</span>${reminder}</span>`
+          : '';
+
+        row.innerHTML = `
+          <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="flex items-start gap-gutter-md cursor-pointer flex-1">
+            <input type="checkbox" class="task-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary cursor-pointer">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="task-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md"></span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                  ${deadline}
+                </span>
+                ${reminderHtml}
+              </div>
+            </div>
+          </label>
+          <span class="px-gutter-sm py-gutter-xs rounded-full ${priorityBadgeClasses(priority)} font-label text-label-md shrink-0" data-design-text-token="label-md">${priority}</span>
+        `;
+        row.querySelector('.task-title').textContent = title;
+        taskList.prepend(row);
+        updateActiveCount();
+      }
+
+      // Checkbox Toggle
+      taskList.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('task-checkbox')) return;
+        const row = e.target.closest('.task-row');
+        const titleEl = row.querySelector('.task-title');
+        if (e.target.checked) {
+          titleEl.classList.add('line-through', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          titleEl.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+        } else {
+          titleEl.classList.remove('line-through', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          titleEl.classList.add('text-light-on-surface', 'dark:text-dark-on-surface');
+        }
+        updateActiveCount();
+      });
+
+      // Filter Chips
+      const filterBtns = document.querySelectorAll('.task-filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'task-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change';
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.className = 'task-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change';
+          btn.setAttribute('aria-pressed', 'true');
+
+          taskList.querySelectorAll('.task-row').forEach(function (row) {
+            const group = row.getAttribute('data-deadline-group');
+            if (filter === 'all' || group === filter) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // AI Quick Input Form
+      const aiForm = document.getElementById('ai-quick-form');
+      const aiInput = document.getElementById('ai-quick-input');
+      const aiFeedback = document.getElementById('ai-feedback-banner');
+      aiForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const raw = aiInput.value.trim();
+        if (!raw) return;
+        const priority = /segera|penting|hari ini|besok/i.test(raw) ? 'Tinggi' : 'Sedang';
+        addTaskRow(raw, priority, 'Hari ini, 17:00 WIB', '16:00 WIB');
+        aiInput.value = '';
+        aiFeedback.textContent = 'AI berhasil membuat tugas baru dengan rekomendasi prioritas ' + priority + '.';
+        aiFeedback.classList.remove('hidden');
+        setTimeout(function () {
+          aiFeedback.classList.add('hidden');
+        }, 4000);
+      });
+
+      // Delegate Convert Action Item & Transcript Toggle
+      const meetingContainer = document.getElementById('meeting-cards-container');
+      meetingContainer.addEventListener('click', function (e) {
+        const convertBtn = e.target.closest('.convert-action-btn');
+        if (convertBtn) {
+          if (convertBtn.disabled) return;
+          const title = convertBtn.getAttribute('data-task-title');
+          const priority = convertBtn.getAttribute('data-task-priority') || 'Sedang';
+          addTaskRow(title, priority, 'Besok, 10:00 WIB', '09:00 WIB');
+          convertBtn.disabled = true;
+          convertBtn.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+          convertBtn.classList.add('bg-light-success-container', 'dark:bg-dark-success-container', 'text-light-on-success-container', 'dark:text-dark-on-success-container');
+          convertBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span><span class="font-label text-label-md" data-design-text-token="label-md">Ditambahkan</span>';
+          return;
+        }
+
+        const transcriptBtn = e.target.closest('.toggle-transcript-btn');
+        if (transcriptBtn) {
+          const card = transcriptBtn.closest('article');
+          const panel = card.querySelector('.transcript-panel');
+          const isHidden = panel.classList.toggle('hidden');
+          transcriptBtn.setAttribute('aria-expanded', String(!isHidden));
+        }
+      });
+
+      // Live Audio-to-Text Recording Modal
+      const recordModal = document.getElementById('record-modal');
+      const toggleRecordBtn = document.getElementById('toggle-record-btn');
+      const toggleRecordIcon = document.getElementById('toggle-record-icon');
+      const toggleRecordLabel = document.getElementById('toggle-record-label');
+      const recordStatusDot = document.getElementById('record-status-dot');
+      const recordStatusText = document.getElementById('record-status-text');
+      const recordTimerEl = document.getElementById('record-timer');
+      const liveTranscriptBox = document.getElementById('live-transcript-box');
+      let isRecording = false;
+      let timerInterval = null;
+      let secondsElapsed = 0;
+      let recognition = null;
+
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function stopRecording() {
+        isRecording = false;
+        clearInterval(timerInterval);
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        toggleRecordIcon.textContent = 'mic';
+        toggleRecordLabel.textContent = 'Mulai Rekam';
+        recordStatusDot.className = 'w-3 h-3 rounded-full bg-light-outline dark:bg-dark-outline';
+        recordStatusText.textContent = 'Rekaman dijeda • Siap dirangkum';
+      }
+
+      function startRecording() {
+        isRecording = true;
+        secondsElapsed = 0;
+        recordTimerEl.textContent = '00:00';
+        timerInterval = setInterval(function () {
+          secondsElapsed += 1;
+          recordTimerEl.textContent = formatTimer(secondsElapsed);
+        }, 1000);
+        toggleRecordIcon.textContent = 'stop_circle';
+        toggleRecordLabel.textContent = 'Hentikan';
+        recordStatusDot.className = 'w-3 h-3 rounded-full bg-light-error dark:bg-dark-error';
+        recordStatusText.textContent = 'Merekam & mengubah suara ke teks...';
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          recognition = new SpeechRecognition();
+          recognition.lang = 'id-ID';
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.onresult = function (event) {
+            let finalText = '';
+            for (let i = 0; i < event.results.length; i++) {
+              finalText += event.results[i][0].transcript + ' ';
+            }
+            liveTranscriptBox.value = finalText.trim();
+          };
+          try { recognition.start(); } catch (e) {}
+        }
+      }
+
+      document.getElementById('open-record-modal-btn').addEventListener('click', function () {
+        recordModal.classList.remove('hidden');
+      });
+      document.getElementById('close-record-modal-btn').addEventListener('click', function () {
+        if (isRecording) stopRecording();
+        recordModal.classList.add('hidden');
+      });
+      toggleRecordBtn.addEventListener('click', function () {
+        if (isRecording) {
+          stopRecording();
+        } else {
+          startRecording();
+        }
+      });
+
+      document.getElementById('simulate-speech-btn').addEventListener('click', function () {
+        liveTranscriptBox.value = 'Raka: Teman-teman, pastikan proposal klien baru dikirim hari Jumat. Tolong Budi siapkan rincian biaya sebelum Kamis sore dan jadwalkan panggilan konfirmasi dengan tim keuangan.';
+      });
+
+      document.getElementById('summarize-record-btn').addEventListener('click', function () {
+        if (isRecording) stopRecording();
+        const title = document.getElementById('record-meeting-title').value.trim() || 'Rekaman Meeting Baru';
+        const transcript = liveTranscriptBox.value.trim() || 'Diskusi progres mingguan dan pembagian tindak lanjut tim.';
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-action');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.className = 'flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant';
+        card.innerHTML = `
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="meeting-card-title font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg"></h3>
+              <p class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Baru saja • Live Audio ke Teks</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md shrink-0" data-design-text-token="label-md">AI Summary</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Kesimpulan Utama</p>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">Ringkasan otomatis dibuat dari rekaman suara: tindak lanjut utama telah diekstrak menjadi daftar tugas siap pakai.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tindak Lanjut Terdeteksi</span>
+            <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface flex-1" data-design-text-token="body-sm">Siapkan tindak lanjut dari ${title}</span>
+              <button type="button" data-task-title="Siapkan tindak lanjut dari ${title}" data-task-priority="Tinggi" class="convert-action-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_task</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Jadikan Tugas</span>
+              </button>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button type="button" class="toggle-transcript-btn inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" aria-expanded="false">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-md">Lihat Transkrip Penuh</span>
+            </button>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Live Mic</span>
+          </footer>
+          <div class="transcript-panel hidden p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm"></div>
+        `;
+        card.querySelector('.meeting-card-title').textContent = title;
+        card.querySelector('.transcript-panel').textContent = transcript;
+        meetingContainer.prepend(card);
+        liveTranscriptBox.value = '';
+        recordModal.classList.add('hidden');
+        aiFeedback.textContent = 'Rekaman suara berhasil diubah menjadi teks dan dirangkum oleh AI.';
+        aiFeedback.classList.remove('hidden');
+        setTimeout(function () { aiFeedback.classList.add('hidden'); }, 4000);
+      });
+
+      // Modals: Tambah Tugas & Upload Meeting
+      const taskModal = document.getElementById('task-modal');
+      const uploadModal = document.getElementById('upload-modal');
+
+      document.getElementById('open-task-modal-btn').addEventListener('click', function () {
+        taskModal.classList.remove('hidden');
+      });
+      document.getElementById('close-task-modal-btn').addEventListener('click', function () {
+        taskModal.classList.add('hidden');
+      });
+      document.getElementById('cancel-task-modal-btn').addEventListener('click', function () {
+        taskModal.classList.add('hidden');
+      });
+      document.getElementById('manual-task-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('manual-task-title').value.trim();
+        const deadline = document.getElementById('manual-task-deadline').value.trim() || 'Hari ini';
+        const priority = document.getElementById('manual-task-priority').value;
+        const reminder = document.getElementById('manual-task-reminder').value.trim();
+        if (title) {
+          addTaskRow(title, priority, deadline, reminder);
+          if (reminder) {
+            addReminderItem(title, reminder);
+          }
+          document.getElementById('manual-task-title').value = '';
+        }
+        taskModal.classList.add('hidden');
+      });
+
+      document.getElementById('open-upload-modal-btn').addEventListener('click', function () {
+        uploadModal.classList.remove('hidden');
+      });
+      document.getElementById('close-upload-modal-btn').addEventListener('click', function () {
+        uploadModal.classList.add('hidden');
+      });
+      document.getElementById('cancel-upload-modal-btn').addEventListener('click', function () {
+        uploadModal.classList.add('hidden');
+      });
+      document.getElementById('upload-meeting-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        uploadModal.classList.add('hidden');
+        aiFeedback.textContent = 'Rekaman meeting sedang diproses AI. Ringkasan dan action items akan muncul sebentar lagi.';
+        aiFeedback.classList.remove('hidden');
+        setTimeout(function () {
+          aiFeedback.classList.add('hidden');
+        }, 4000);
+      });
+    })();
+  </script>
+
+
+</body></html>
